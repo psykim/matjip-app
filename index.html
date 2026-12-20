@@ -2,7 +2,7 @@
 <html lang="ko">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
     <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f1ede6" />
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#141312" />
     <meta name="robots" content="noindex, nofollow" />
@@ -12,8 +12,8 @@
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="맛집" />
     <title>맛집</title>
-    <script type="module" crossorigin src="./assets/index-DQudrPsY.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-CAf8Rk07.css">
+    <script type="module" crossorigin src="./assets/index-Cm_jNkcF.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-UMxJtC8-.css">
   </head>
   <body>
     <div id="intro" class="intro" role="status" aria-live="polite">
@@ -34,11 +34,6 @@
             <span data-icon="back"></span><span id="back-label"></span>
           </button>
           <h2 id="country-title" hidden>나라 선택</h2>
-          <label class="search">
-            <span data-icon="search"></span>
-            <span class="sr-only">이름, 주소, 메모로 찾기</span>
-            <input id="q" type="search" placeholder="이름, 주소, 메모로 찾기" autocomplete="off" enterkeyhint="search" />
-          </label>
         </div>
         <div id="hero" class="hero-wrap"></div>
         <h2 class="lead">어디에서 찾을까요?</h2>
@@ -62,6 +57,12 @@
         <ul id="list" class="list"></ul>
         <div id="restore" class="restore" hidden></div>
       </main>
+      <label class="search" id="search-bar">
+        <span data-icon="search"></span>
+        <span class="sr-only">이름, 주소, 메모로 찾기</span>
+        <input id="q" type="search" placeholder="이름, 주소, 메모로 찾기" autocomplete="off" enterkeyhint="search" />
+        <button type="button" id="q-close" class="icon-btn" aria-label="찾기 닫기"><span data-icon="close"></span></button>
+      </label>
       <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
       <nav class="dock" aria-label="주요 기능">
         <button type="button" id="dock-home" class="dock-btn" aria-label="지역 선택"><span data-icon="home"></span></button>
