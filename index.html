@@ -12,8 +12,8 @@
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="맛집" />
     <title>맛집</title>
-    <script type="module" crossorigin src="./assets/index-B81mmldF.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-hAEAOY_z.css">
+    <script type="module" crossorigin src="./assets/index-Dx1P8CyY.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Dm6SUjo_.css">
   </head>
   <body>
     <div id="intro" class="intro" role="status" aria-live="polite">
@@ -51,8 +51,14 @@
         <div class="result-bar">
           <h2 id="count" aria-live="polite"></h2>
           <label class="check"><input id="closed" type="checkbox" />폐업 포함</label>
+          <button type="button" id="view" class="chip view-btn" aria-pressed="false">지도</button>
         </div>
         <div id="countries" class="tiles" role="group" aria-labelledby="country-title" hidden></div>
+        <div id="mapview" class="mapview" hidden>
+          <div id="map" role="application" aria-label="저장한 곳 지도"></div>
+          <button type="button" id="map-card" class="map-card" hidden></button>
+          <p id="map-note" class="map-note" role="status"></p>
+        </div>
         <ul id="list" class="list"></ul>
         <div id="restore" class="restore" hidden></div>
       </main>
