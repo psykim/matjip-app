@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f1ede6" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#141312" />
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23ff5a1f' d='M16 32S3 20 3 13a13 13 0 1 1 26 0C29 20 16 32 16 32'/%3E%3Ccircle cx='16' cy='13' r='6' fill='white'/%3E%3C/svg%3E" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="icon-192.png" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="맛집" />
+    <title>맛집</title>
+    <script type="module" crossorigin src="./assets/index-CkMPVtiR.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BzGlWFQ8.css">
+  </head>
+  <body>
+    <div id="intro" class="intro" role="status" aria-live="polite">
+      <span class="intro-mark" data-icon="brand"></span>
+      <p class="intro-title">맛집</p>
+      <p class="intro-sub" id="intro-sub">저장한 곳을 불러오는 중</p>
+      <form id="login" class="login" hidden>
+        <input id="login-email" type="email" inputmode="email" autocomplete="email" placeholder="이메일 주소" aria-label="이메일 주소" required />
+        <button type="submit" id="login-go">로그인 링크 받기</button>
+      </form>
+    </div>
+    <div id="app" data-picked="false">
+      <header class="top">
+        <div class="title-row">
+          <h1 class="sr-only">맛집</h1>
+          <button type="button" id="home" class="icon-btn" aria-label="지역 선택으로 돌아가기">
+            <span data-icon="back"></span><span id="back-label"></span>
+          </button>
+          <h2 id="country-title" hidden>나라 선택</h2>
+          <label class="search">
+            <span data-icon="search"></span>
+            <span class="sr-only">이름, 주소, 메모로 찾기</span>
+            <input id="q" type="search" placeholder="이름, 주소, 메모로 찾기" autocomplete="off" enterkeyhint="search" />
+          </label>
+        </div>
+        <div id="hero" class="hero-wrap"></div>
+        <h2 class="lead">어디에서 찾을까요?</h2>
+        <p id="loading" class="loading" role="status"><span data-icon="pin"></span>저장한 곳을 불러오는 중…</p>
+        <div id="groups" class="groups" role="group" aria-label="지역"></div>
+        <div id="cuisines" class="chips" role="group" aria-label="음식 종류"></div>
+      </header>
+      <main id="results">
+        <p id="notice" class="notice" role="status" hidden></p>
+        <div class="result-bar">
+          <h2 id="count" aria-live="polite"></h2>
+          <label class="check"><input id="closed" type="checkbox" />폐업 포함</label>
+        </div>
+        <div id="countries" class="tiles" role="group" aria-labelledby="country-title" hidden></div>
+        <ul id="list" class="list"></ul>
+        <div id="restore" class="restore" hidden></div>
+      </main>
+      <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+      <nav class="dock" aria-label="주요 기능">
+        <button type="button" id="dock-home" class="dock-btn" aria-label="지역 선택"><span data-icon="home"></span></button>
+        <button type="button" id="dock-search" class="dock-btn" aria-label="이름으로 찾기"><span data-icon="search"></span></button>
+        <button type="button" id="add-open" class="dock-btn dock-add" aria-label="맛집 추가" aria-haspopup="dialog" disabled><span data-icon="plus"></span></button>
+        <button type="button" id="dock-near" class="dock-btn" aria-label="내 주변"><span data-icon="locate"></span></button>
+      </nav>
+    </div>
+    <dialog id="menu" class="sheet menu-sheet" aria-labelledby="menu-title"></dialog>
+    <dialog id="add" class="sheet" aria-labelledby="add-title">
+      <form id="add-form" novalidate>
+        <div class="sheet-head">
+          <h2 id="add-title">맛집 추가</h2>
+          <button type="button" class="icon-btn" data-icon="close" aria-label="닫기" data-close></button>
+        </div>
+        <div class="sheet-body">
+          <div class="find-row">
+            <label class="field">가게 이름
+              <input id="find-q" type="search" enterkeyhint="search" autocomplete="off" placeholder="예: 을지로 우래옥" aria-describedby="find-help" />
+            </label>
+            <button type="button" id="find-go" class="btn primary">찾기</button>
+          </div>
+          <p id="find-help" class="hint">동네 이름을 함께 쓰면 더 쉽게 찾을 수 있어요.</p>
+          <p id="find-status" class="hint" role="status" aria-live="polite"></p>
+          <ul id="find-list" class="find-list"></ul>
+          <details id="add-manual">
+            <summary><span>직접 입력</span><span class="hint">검색에 없는 곳이나 국외 식당</span><span data-icon="down"></span></summary>
+            <div class="manual">
+              <label class="field">이름
+                <input id="add-name" name="name" required autocomplete="off" aria-describedby="add-error" />
+              </label>
+              <p id="add-error" class="field-error" role="alert" hidden>이름을 적어 주세요.</p>
+              <div class="field-row">
+                <label class="field">종류
+                  <select id="add-kind" name="kind"><option>맛집</option><option>카페·디저트</option></select>
+                </label>
+                <label class="field">지역
+                  <select id="add-group" name="group"><option>서울·경기</option><option>강원</option><option>제주</option><option>기타</option><option>국외</option></select>
+                </label>
+              </div>
+              <label class="field" id="country-field" hidden>나라 (선택)
+                <input id="add-country" name="country" placeholder="예: 영국" autocomplete="off" />
+              </label>
+              <label class="field">전화<input id="add-phone" name="phone" type="tel" inputmode="tel" autocomplete="off" /></label>
+              <label class="field">주소<input id="add-address" name="address" autocomplete="off" /></label>
+              <label class="field">지도 링크
+                <input id="add-link" name="link" type="url" inputmode="url" autocomplete="off" placeholder="구글·네이버 지도 링크 붙여넣기" />
+              </label>
+              <div class="loc-row">
+                <button type="button" id="add-here" class="btn"><span data-icon="locate"></span>지금 내 위치로 지정</button>
+                <p id="add-loc" class="hint" aria-live="polite">위치 없음</p>
+              </div>
+              <label class="field">메모<textarea id="add-memo" name="memo" rows="2"></textarea></label>
+              <button type="submit" class="btn primary">직접 입력한 내용으로 추가</button>
+            </div>
+          </details>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>
