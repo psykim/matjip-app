@@ -12,7 +12,7 @@
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="맛집" />
     <title>맛집</title>
-    <script type="module" crossorigin src="./assets/index-BptIGE3Z.js"></script>
+    <script type="module" crossorigin src="./assets/index-BHeAAXkS.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-BzGlWFQ8.css">
   </head>
   <body>
@@ -22,7 +22,8 @@
       <p class="intro-sub" id="intro-sub">저장한 곳을 불러오는 중</p>
       <form id="login" class="login" hidden>
         <input id="login-email" type="email" inputmode="email" autocomplete="email" placeholder="이메일 주소" aria-label="이메일 주소" required />
-        <button type="submit" id="login-go">로그인 링크 받기</button>
+        <input id="login-code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9 ]{6,10}" placeholder="메일로 온 숫자" aria-label="메일로 온 숫자" hidden />
+        <button type="submit" id="login-go">로그인 숫자 받기</button>
       </form>
     </div>
     <div id="app" data-picked="false">
